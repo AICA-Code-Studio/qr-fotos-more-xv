@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#141414" />
+<title>Compartí tus fotos · More XV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<style>
+:root{--paper:#f7f4ef;--ink:#141414;--soft:#5c5a57;--line:#c9c4bb;--gold:#c9a35f;--gold-l:#f4e2be;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Jost',sans-serif;font-weight:300;color:var(--ink);background:#e9e5de;min-height:100svh;}
+.page{max-width:480px;margin:0 auto;background:var(--paper);min-height:100svh;position:relative;overflow:hidden;}
+
+/* cabecera con foto */
+.hero{position:relative;height:60svh;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff;text-align:center;padding-bottom:26px;overflow:hidden;}
+.hero .photo{position:absolute;inset:0;background:url("img/fondo.jpg") center 15%/cover;animation:kb 18s ease-in-out infinite alternate;}
+@keyframes kb{to{transform:scale(1.08);}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72) 100%);}
+.hero > *:not(.photo):not(.spk){position:relative;z-index:4;}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;}
+.name{font-family:'Pinyon Script',cursive;font-size:clamp(78px,24vw,110px);line-height:1.05;padding:0 .22em;
+  background:linear-gradient(100deg,#fff 40%,var(--gold-l) 50%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 5s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(244,226,190,.35));}
+@keyframes sheen{0%,100%{background-position:100% 0;}50%{background-position:0 0;}}
+.xv{font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:.55em;padding-left:.55em;font-size:15px;}
+
+/* cuerpo */
+main{padding:34px 28px 50px;text-align:center;}
+h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:30px;line-height:1.15;}
+h1 em{font-style:italic;color:#7a6236;}
+.lead{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--soft);margin-top:10px;line-height:1.5;}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto;}
+.divider span{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.divider i{width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--gold);}
+
+.field{max-width:340px;margin:0 auto 22px;text-align:left;}
+.field label{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-bottom:8px;}
+.field input{width:100%;padding:10px 2px;border:none;border-bottom:1px solid var(--ink);background:transparent;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ink);outline:none;border-radius:0;}
+.field input::placeholder{color:#a8a39b;font-style:italic;}
+
+.big{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:340px;margin:0 auto;padding:18px;border:none;background:var(--ink);color:var(--paper);font-family:'Jost';font-size:12px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;}
+.big svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3;}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(244,226,190,.35) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4s 1.5s ease-in-out infinite;}
+@keyframes sweep{to{transform:translateX(120%);}}
+.big:disabled{opacity:.55;}
+.big:disabled::after{display:none;}
+.hint{font-size:12px;color:var(--soft);margin-top:12px;letter-spacing:.02em;}
+
+/* lista de archivos */
+.list{max-width:340px;margin:26px auto 0;text-align:left;}
+.item{padding:12px 0;border-bottom:1px solid var(--line);}
+.item .top{display:flex;justify-content:space-between;gap:10px;font-size:13px;}
+.item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.item .st{flex-shrink:0;color:var(--soft);font-size:12px;}
+.item .st.ok{color:#5b7a3a;}
+.item .st.err{color:#9b2c2c;}
+.bar{height:2px;background:#e6e0d6;margin-top:8px;overflow:hidden;}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e8cf9c);transition:width .3s;}
+.retry{margin-top:6px;background:none;border:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+
+.done{display:none;margin-top:26px;}
+.done.show{display:block;animation:fade .8s ease;}
+.done .script{font-family:'Pinyon Script',cursive;font-size:48px;line-height:1.1;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.warn{display:none;max-width:340px;margin:18px auto 0;font-size:12px;color:#7a6236;line-height:1.5;}
+.warn.show{display:block;}
+footer{padding:0 20px 28px;text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);}
+
+/* brillos */
+.spk{position:absolute;pointer-events:none;width:var(--s);height:var(--s);opacity:0;z-index:3;animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl);background:radial-gradient(circle,#fff,rgba(244,226,190,.9) 30%,transparent 70%);}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4);}50%{opacity:.9;transform:scale(1);}}
+.burst{position:fixed;z-index:50;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff,var(--gold-l) 50%,var(--gold));box-shadow:0 0 8px rgba(244,226,190,.9);}
+@media (prefers-reduced-motion:reduce){.hero .photo,.name,.big::after,.spk{animation:none!important;}.spk{display:none;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero" id="hero">
+    <div class="photo"></div>
+    <div class="eyebrow">Mis quince</div>
+    <div class="name">More</div>
+    <div class="xv">XV</div>
+  </header>
+
+  <main>
+    <h1>Compartí tus <em>fotos y videos</em></h1>
+    <p class="lead">Subí lo que capturaste esta noche<br>y queda guardado para More.</p>
+    <div class="divider"><span></span><i></i><span></span></div>
+
+    <div class="field">
+      <label for="autor">Tu nombre (opcional)</label>
+      <input type="text" id="autor" placeholder="Para saber de quién son" autocomplete="name" />
+    </div>
+
+    <input type="file" id="files" accept="image/*,video/*" multiple hidden />
+    <button class="big" id="pick">
+      <svg viewBox="0 0 24 24"><path d="M3.5 8h4l1.8-2.5h5.4L16.5 8h4v11.5h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg>
+      <span id="pickLbl">Elegir fotos o videos</span>
+    </button>
+    <p class="hint">Podés elegir varios a la vez · Sin registrarte</p>
+    <p class="warn" id="warn">No cierres esta página hasta que terminen de subirse. Los videos pueden tardar un poco más.</p>
+
+    <div class="list" id="list"></div>
+
+    <div class="done" id="done">
+      <div class="script">¡Gracias!</div>
+      <p class="lead" id="doneMsg"></p>
+    </div>
+  </main>
+
+  <footer>More · XV · 12.12.2026</footer>
+</div>
+
+<script>
+/* ============ CONFIGURACIÓN ============ */
+const SCRIPT_URL = "PEGAR_ACA_URL_DEL_SCRIPT";   // termina en /exec
+const CHUNK = 8 * 1024 * 1024;                    // 8 MB por parte (múltiplo de 256 KB)
+const MAX_BYTES = 2 * 1024 * 1024 * 1024;         // 2 GB por archivo
+/* ======================================= */
+
+const $ = id => document.getElementById(id);
+
+/* brillos en la cabecera */
+(() => {
+  const h = $('hero');
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('div'); s.className = 'spk';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${4+Math.random()*7}px;--d:${2.5+Math.random()*3}s;--dl:${Math.random()*5}s`;
+    h.appendChild(s);
+  }
+})();
+function burst() {
+  for (let i = 0; i < 50; i++) {
+    const c = document.createElement('div'); c.className = 'burst';
+    const z = 3 + Math.random()*5; c.style.width = c.style.height = z + 'px';
+    c.style.left = '50%'; c.style.top = '55%'; document.body.appendChild(c);
+    const a = Math.random()*Math.PI*2, r = 70 + Math.random()*200;
+    c.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r+140}px)) scale(.2)`,opacity:0}],
+      {duration:1500+Math.random()*1100,easing:'cubic-bezier(.15,.6,.3,1)'}).onfinish = () => c.remove();
+  }
+}
+
+/* llamadas al script (texto plano = sin preflight CORS) */
+async function api(body) {
+  const r = await fetch(SCRIPT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'error');
+  return j;
+}
+const b64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+
+let modoDirecto = true;   // se apaga solo si el navegador no permite subir directo a Drive
+
+async function subirArchivo(file, onProg) {
+  const mime = file.type || (/\.(mov|mp4|m4v|3gp|webm)$/i.test(file.name) ? 'video/mp4' : 'image/jpeg');
+  const {url} = await api({accion:'iniciar', nombre:file.name, mime, size:file.size, autor:$('autor').value, origen:location.origin});
+  let inicio = 0, fallos = 0;
+  while (inicio < file.size) {
+    const fin = Math.min(inicio + CHUNK, file.size);
+    const parte = file.slice(inicio, fin);
+    try {
+      if (modoDirecto) {
+        let r;
+        try {
+          r = await fetch(url, {method:'PUT', headers:{'Content-Range':`bytes ${inicio}-${fin-1}/${file.size}`}, body:parte});
+        } catch (e) {
+          // El navegador no deja subir directo (CORS o red): pasamos por el script
+          // y preguntamos a Drive cuánto recibió para seguir desde ahí.
+          modoDirecto = false;
+          const est = await api({accion:'estado', url, total:file.size});
+          if (est.fin) { onProg(1); return; }
+          inicio = est.recibido; onProg(inicio / file.size);
+          continue;
+        }
+        if (r.status !== 308 && r.status !== 200 && r.status !== 201) throw new Error('status ' + r.status);
+      } else {
+        const j = await api({accion:'parte', url, inicio, total:file.size, data: await b64(parte)});
+        if (j.fin) { onProg(1); return; }
+      }
+      inicio = fin; fallos = 0;
+      onProg(inicio / file.size);
+    } catch (e) {
+      if (++fallos >= 4) throw e;
+      await new Promise(r => setTimeout(r, 1500 * fallos));
+      try {   // re-sincronizar con Drive antes de reintentar
+        const est = await api({accion:'estado', url, total:file.size});
+        if (est.fin) { onProg(1); return; }
+        inicio = est.recibido;
+      } catch (_) {}
+    }
+  }
+}
+
+/* interfaz */
+let enCurso = 0, okTotal = 0;
+window.addEventListener('beforeunload', e => { if (enCurso) { e.preventDefault(); e.returnValue = ''; } });
+
+$('pick').onclick = () => $('files').click();
+$('files').onchange = e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (!files.length) return;
+  $('done').classList.remove('show');
+  cola(files);
+};
+
+async function cola(files) {
+  $('warn').classList.add('show');
+  $('pick').disabled = true; $('pickLbl').textContent = 'Subiendo…';
+  for (const f of files) await procesar(f);
+  $('pick').disabled = false; $('pickLbl').textContent = 'Subir más';
+  $('warn').classList.remove('show');
+  if (okTotal) {
+    $('doneMsg').textContent = okTotal === 1 ? 'Tu archivo ya está guardado.' : `Ya se guardaron ${okTotal} archivos.`;
+    $('done').classList.add('show'); burst();
+  }
+}
+
+async function procesar(f) {
+  const it = document.createElement('div'); it.className = 'item';
+  it.innerHTML = `<div class="top"><span class="nm"></span><span class="st">En espera</span></div><div class="bar"><i></i></div>`;
+  it.querySelector('.nm').textContent = (f.type.startsWith('video') ? '🎬 ' : '📷 ') + f.name;
+  $('list').prepend(it);
+  const st = it.querySelector('.st'), bar = it.querySelector('.bar i');
+  if (!/^(image|video)\//.test(f.type || 'image/')) { st.textContent = 'Formato no válido'; st.className = 'st err'; return; }
+  if (f.size > MAX_BYTES) { st.textContent = 'Muy pesado (máx. 2 GB)'; st.className = 'st err'; return; }
+  enCurso++;
+  try {
+    st.textContent = '0%';
+    await subirArchivo(f, p => { bar.style.width = (p*100).toFixed(0) + '%'; st.textContent = (p*100).toFixed(0) + '%'; });
+    st.textContent = 'Guardado ✓'; st.className = 'st ok'; bar.style.width = '100%'; okTotal++;
+  } catch (e) {
+    st.textContent = 'No se pudo subir'; st.className = 'st err';
+    const b = document.createElement('button'); b.className = 'retry'; b.textContent = 'Reintentar';
+    b.onclick = () => { it.remove(); cola([f]); };
+    it.appendChild(b);
+  } finally { enCurso--; }
+}
+</script>
+</body>
+</html>
