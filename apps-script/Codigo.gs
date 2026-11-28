@@ -106,9 +106,13 @@ function json(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// Ejecutá esta función UNA vez desde el editor para dar los permisos (Drive y conexiones externas).
+// Ejecutá esta función UNA vez desde el editor para dar los permisos.
+// Crea y borra un archivo de prueba: así Google pide permiso de ESCRITURA en Drive
+// (sin esto, el script queda con permiso de solo lectura y la subida falla con 403).
 function autorizar() {
-  DriveApp.getFolderById(CARPETA).getName();
+  var carpeta = DriveApp.getFolderById(CARPETA);
+  var prueba = carpeta.createFile("prueba-permisos.txt", "ok");
+  prueba.setTrashed(true);
   UrlFetchApp.fetch("https://www.googleapis.com/discovery/v1/apis/drive/v3/rest", { muteHttpExceptions: true });
-  Logger.log("Listo. Permisos dados.");
+  Logger.log("Listo. Permisos de escritura dados en: " + carpeta.getName());
 }
