@@ -215,13 +215,33 @@ $('files').onchange = e => {
 async function cola(files) {
   $('warn').classList.add('show');
   $('pick').disabled = true; $('pickLbl').textContent = 'Subiendo…';
-  for (const f of files) await procesar(f);
+  // de a 3 archivos a la vez
+  const pend = [...files];
+  const worker = async () => { while (pend.length) await procesar(pend.shift()); };
+  await Promise.all([worker(), worker(), worker()]);
   $('pick').disabled = false; $('pickLbl').textContent = 'Subir más';
   $('warn').classList.remove('show');
   if (okTotal) {
     $('doneMsg').textContent = okTotal === 1 ? 'Tu archivo ya está guardado.' : `Ya se guardaron ${okTotal} archivos.`;
     $('done').classList.add('show'); burst();
   }
+}
+
+/* Achicar fotos antes de subir (máx. 2560 px, JPEG alta calidad).
+   Si el navegador no puede leer la foto (ej. HEIC), se sube la original. */
+async function achicarFoto(f) {
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 1.2*1024*1024) return f;
+  try {
+    const bmp = await createImageBitmap(f, {imageOrientation:'from-image'});
+    const k = Math.min(1, 2560 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
+    if (!blob || blob.size >= f.size) return f;
+    const nombre = f.name.replace(/\.(png|webp|jpe?g)$/i, '') + '.jpg';
+    return new File([blob], nombre, {type:'image/jpeg'});
+  } catch (e) { return f; }
 }
 
 async function procesar(f) {
@@ -235,6 +255,7 @@ async function procesar(f) {
   enCurso++;
   try {
     st.textContent = '0%';
+    if (f.type.startsWith('image/')) { st.textContent = 'Preparando…'; f = await achicarFoto(f); }
     await subirArchivo(f, p => { bar.style.width = (p*100).toFixed(0) + '%'; st.textContent = (p*100).toFixed(0) + '%'; });
     st.textContent = 'Guardado ✓'; st.className = 'st ok'; bar.style.width = '100%'; okTotal++;
   } catch (e) {
